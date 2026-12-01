@@ -125,3 +125,8 @@ footer a{position:absolute;right:clamp(16px,5vw,76px);top:50%;transform:translat
 #notificationSettingsCard .csv-actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
 #notificationSettingsCard .field-help{line-height:1.6}
 @media(max-width:650px){#notificationSettingsCard .csv-actions>*{flex:1 1 100%}}
+
+/* Footer selalu berada setelah konten detail dan menempel ke bawah layar bila konten pendek. */
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.detail-page{flex:1 0 auto}
+footer{margin-top:auto;flex-shrink:0}
