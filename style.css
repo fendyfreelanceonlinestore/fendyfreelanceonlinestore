@@ -132,11 +132,18 @@ body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .detail-page{flex:1 0 auto}
 footer{margin-top:auto;flex-shrink:0}
 
-/* Footer layout stability: brand and product views should fill the viewport consistently. */
-body:has(#brandSection:not([hidden])) #shop,
-body:has(#productSection:not([hidden])) #shop {
-  flex: 1 0 auto;
+
+/* FENDY — Footer konsisten pada kategori, brand, produk, dan detail.
+   Main dan detail menjadi area konten yang tidak menyusut; footer tetap
+   setelah seluruh konten dan terdorong ke dasar viewport bila konten pendek. */
+html, body { min-height: 100%; }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
 }
-body:has(#detailView:not([hidden])) #detailView {
-  flex: 1 0 auto;
-}
+#home { flex: 0 0 auto; }
+#shop:not([hidden]) { flex: 1 0 auto; }
+#detailView:not([hidden]) { flex: 1 0 auto; }
+body > footer { margin-top: auto; flex: 0 0 auto; }
