@@ -176,8 +176,14 @@ body > footer {
 }
 
 /* Elemen yang disembunyikan JS tidak boleh ikut mengambil ruang flex. */
-body > [hidden] {
+body > [hidden]:not(#home) {
   display: none !important;
+}
+
+/* app.js memberi atribut hidden pada #home saat detail dibuka.
+   Tetap tampilkan hero Selamat Datang pada halaman detail. */
+body > #home[hidden] {
+  display: grid !important;
 }
 
 @media (max-width: 650px) {
