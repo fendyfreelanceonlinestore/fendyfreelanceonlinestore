@@ -131,3 +131,12 @@ footer a{position:absolute;right:clamp(16px,5vw,76px);top:50%;transform:translat
 body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 .detail-page{flex:1 0 auto}
 footer{margin-top:auto;flex-shrink:0}
+
+/* Footer layout stability: brand and product views should fill the viewport consistently. */
+body:has(#brandSection:not([hidden])) #shop,
+body:has(#productSection:not([hidden])) #shop {
+  flex: 1 0 auto;
+}
+body:has(#detailView:not([hidden])) #detailView {
+  flex: 1 0 auto;
+}
