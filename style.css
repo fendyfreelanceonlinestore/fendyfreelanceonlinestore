@@ -244,3 +244,25 @@ body.admin #login[hidden] { display: none !important; }
     padding-bottom: 24px;
   }
 }
+
+
+/* Store opened from the Admin dashboard:
+   do not stretch the catalog to the viewport height; place the footer
+   directly after the visible catalog content on short category/brand pages. */
+html.from-admin-preview,
+html.from-admin-preview body {
+  min-height: 0 !important;
+  height: auto !important;
+}
+html.from-admin-preview body {
+  display: block !important;
+}
+html.from-admin-preview body > main#shop:not([hidden]),
+html.from-admin-preview body > #detailView:not([hidden]) {
+  display: block;
+  flex: none !important;
+  min-height: 0 !important;
+}
+html.from-admin-preview body > footer {
+  margin: 0 !important;
+}
