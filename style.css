@@ -134,9 +134,8 @@ html {
 }
 
 body {
-  min-height: 100vh;
-  min-height: 100svh;
-  min-height: 100dvh;
+  min-height: 100vh;  /* fallback browser lama */
+  min-height: 100svh; /* tinggi stabil saat toolbar browser tampil/sembunyi */
   display: flex;
   flex-direction: column;
 }
